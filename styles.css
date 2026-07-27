@@ -1,7 +1,7 @@
 /*Reset*/
 *{
   margin: 0;
-  font-family: "Outfit", Arial;
+  font-family: "Outfit", Arial, Helvetica, sans-serif;
   box-sizing: border-box;
 }
 
@@ -16,6 +16,7 @@
   --reddish-brown: hsl(14, 45%, 36%);
   --dark-raspberry: hsl(332, 51%, 32%);
   --lavender-blush: hsl(330, 100%, 98%);
+  --link-blue: hsl(228, 45%, 44%);
   /*Fonts*/
   --header-font: "Young Serif", Arial;
   --para-font: "Outfit", Arial;
@@ -52,13 +53,15 @@ body{
   align-items: center;
   min-height: 100vh;
   background-color: var(--background-color);
+  margin-block-start: 3.5em;
+  margin-block-end: 3.5em;
 }
 
 h1,
 h2{
   font-family: var(--header-font);
   font-weight: 400;
-  margin-bottom: var(--spacing-md);
+  margin-block-end: var(--spacing-md);
   color: var(--reddish-brown);
 }
 
@@ -67,7 +70,7 @@ li,
 td{
   color: var(--stone-brown);
   line-height: 150%;
-  margin-bottom: var(--spacing-sm);
+  margin-block-end: var(--spacing-sm);
 }
 
 strong{
@@ -76,7 +79,7 @@ strong{
 
 hr{
   opacity: 0.35;
-  margin-top: var(--spacing-md);
+  margin-block-start: var(--spacing-md);
 }
 
 /*Lists*/
@@ -110,8 +113,8 @@ ul{
 
 ul li::before{
   content: '• ';
-  padding-right: var(--spacing-md);
-  padding-left: var(--spacing-sm);
+  padding-inline-end: var(--spacing-md);
+  padding-inline-start: var(--spacing-sm);
   color: var(--dark-raspberry);
   font-weight: 700;
 }
@@ -119,10 +122,10 @@ ul li::before{
 /*Tabel*/
 td{
   border-bottom: 1px solid var(--dust-grey);
-  padding-right: var(--spacing-xl);
-  padding-left: var(--spacing-lg);
-  padding-top: var(--spacing-sm);
-  padding-bottom: var(--spacing-sm);
+  padding-inline-end: var(--spacing-xl);
+  padding-inline-start: var(--spacing-lg);
+  padding-block-start: var(--spacing-sm);
+  padding-block-end: var(--spacing-sm);
 }
 
 table{
@@ -146,7 +149,7 @@ tr:last-child td{
   justify-content: center;
   align-items: center;
   background-color: var(--basic-white);
-  width: clamp(12em, 40%, 37.5em);
+  width: clamp(16em, 50%, 42em);
   border-radius: var(--radius-xl);
   padding: var(--spacing-xl);
   margin: var(--spacing-md);
@@ -156,11 +159,11 @@ tr:last-child td{
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
-  margin-bottom: var(--spacing-lg);
+  margin-block-end: var(--spacing-lg);
 }
 
 .recipe-description{
-  margin-bottom: var(--spacing-xl);
+  margin-block-end: var(--spacing-xl);
 }
 
 h1{
@@ -170,36 +173,38 @@ h1{
 h4{
   color: var(--dark-raspberry);
   font-size: var(--font-size-lg);
-  margin-bottom: var(--spacing-md);
+  margin-block-end: var(--spacing-md);
   font-weight: 700;
 }
 
 .prep-time{
   background-color: var(--lavender-blush);
   border-radius: var(--radius-xl);
-  padding-right: var(--spacing-md);
-  padding-bottom: var(--spacing-md);
-  padding-top: var(--spacing-lg);
-  padding-left: var(--spacing-lg);
+  padding-inline-end: var(--spacing-md);
+  padding-block-end: var(--spacing-md);
+  padding-block-start: var(--spacing-lg);
+  padding-inline-start: var(--spacing-lg);
 }
 
 h2{
-  padding-top: var(--spacing-lg);
+  padding-block-start: var(--spacing-lg);
 }
 
 
 .nutrition-caption{
-  padding-bottom: var(--spacing-sm);
+  padding-block-end: var(--spacing-sm);
 }
 
 /*Mobile design*/
-@media screen and (max-width: 375px) {
+@media screen and (max-width: 23.5rem) {
   body{
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: var(--basic-white);
+    margin-block-start: 0;
+    margin-block-end: 0;
   }
   .recipe-page-container{
     display: grid;
@@ -223,7 +228,7 @@ h2{
   }
 
   h1{
-    margin-top: var(--spacing-lg);
+    margin-block-start: var(--spacing-lg);
     line-height: 100%;
   }
   .prep-time{
@@ -247,9 +252,9 @@ h2{
 
   table{
     margin-inline-start: var(--spacing-xl);
-    margin-right: var(--spacing-xll);
+    margin-inline-end: var(--spacing-xll);
     padding-inline-end: var(--spacing-xl);
-    margin-bottom: var(--spacing-xl);
+    margin-block-end: var(--spacing-xl);
     width: 80%;
     
   }
@@ -263,8 +268,8 @@ h2{
 .attribution { 
   font-size: 0.6875rem; 
   text-align: center;
-  margin-bottom: var(--spacing-md);
+  margin-block-end: var(--spacing-md);
 }
 .attribution a { 
-  color: hsl(228, 45%, 44%); 
+  color: var(--link-blue)
 }
